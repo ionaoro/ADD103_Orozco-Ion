@@ -1,0 +1,219 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap');
+
+:root {
+    color-scheme: light;
+    --ink: #5c0d22;
+    --muted: #5e0f2acd;
+    --paper: #b07438;
+    --card: #391c1c;
+    --text: rgb(0,0,0);
+    --container: rgba(10, 9, 9, 0.575);
+    --accent: rgb(247, 239, 239);
+}
+.page-header {
+    margin: 4px;
+    margin-bottom: 9px;
+    background: var(--text);
+    border-radius: 60px;
+}
+
+.page-header h1 {
+    font-size: 50px;
+    color: var(--accent);
+    text-align: center;
+}
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--card);
+    color: var(--accent);
+    font-family: "DM Sans", sans-serif;
+}
+h1,
+h2,
+h3 {
+    font-family: "Rajdhani", sans-serif;
+    font-weight: 600;
+    font-size: 29px;
+    text-align: center;
+}
+p{
+     font-family: "Rajdhani", sans-serif;
+     color:var(--paper);
+     font-size:20px;
+     text-align: center;
+}
+.main-menu {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 18px 24px;
+    background: var(--container);
+    border-top: 1px solid var(--paper);
+    border-bottom: 1px solid var(--paper);
+}
+
+.main-menu a {
+    padding: 10px 16px;
+    border: 1px solid var(--paper);
+    border-radius: 6px;
+    color: var(--paper);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 160ms ease, color 160ms ease;
+}
+
+.main-menu a:hover,
+.main-menu a:focus-visible,
+.main-menu a[aria-current="page"] {
+    background: var(--accent);
+    color: var(--text);
+}
+
+.main-menu a:focus-visible {
+    outline: 2px solid var(--paper);
+    outline-offset: 3px;
+}
+.photo-wall{
+    display: block;
+    text-align: center;
+    background: var(--muted);
+    border: 6px solid var(--text);
+    margin-top:2px;
+    margin:5.3px;
+}
+
+.photo-wall h2 {
+    font-family: rajdhani, sans-serif;
+    text-align: center;
+    font-size: 45px;
+    -webkit-text-fill-color: rgb(199, 190, 190);
+    -webkit-text-stroke: 1.3px rgb(0, 0, 0);
+}
+
+.photo-wall .container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.photo-wall .container > h2 {
+    grid-column: 1 / -1;
+}
+
+.photo-wall .wall-item {
+    flex-direction: column;
+    aspect-ratio: auto;
+}
+
+.photo-wall .wall-item img {
+    height: auto;
+    aspect-ratio: 2 / 3;
+}
+
+.photo-wall .wall-item p {
+    margin: 0;
+    padding: 8px;
+}
+@media (max-width: 700px) {
+    .photo-wall .container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 460px) {
+    .photo-wall .container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/*achieved through outside research using google search*/
+/* Ensure the anchor link fills its grid space */
+.wall-item {
+  display: block;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+/* Hover effect to make it obvious the image is clickable */
+.wall-item:hover {
+  transform: scale(1.03);
+}
+
+/* Force the image to fluidly fill the clickable link area */
+.wall-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Keeps image proportions clean */
+  display: block; /* Fixes unexpected whitespace gaps below images */
+}
+.container{
+    width:90%;
+    background: var(--muted);
+    min-height:500px;
+    margin:20px auto;
+    display:grid;
+      grid-template-areas:"header header" " menu content" "footer footer";
+    grid-template-columns:14px;
+     border:6px solid;
+    border-color:var(--container);
+     display:grid;
+    grid-template-columns: 2fr 2fr;
+    gap:3px;
+    padding:10px;
+}
+.container h1 {
+    font-size: 35px;
+    text-align: center;
+}
+.container div{
+   background:#2a010cb7;
+   padding:10px;
+}
+.tooltip {
+    position: relative;
+    display: table;
+    margin: 0 auto 6px;
+    border-bottom: 1px dashed black;
+    cursor: help;
+    transition: color 0.3s;
+}
+
+.tooltip:hover {
+    color: var(--accent);
+}
+
+.tooltip .tooltiptext {
+    visibility: hidden;
+    width: 180px;
+    background-color:rgba(224, 220, 220, 0.767);
+    color: #000000;
+    text-align: center;
+    border-radius: 6px;
+    padding: 8px;
+    position: absolute;
+    bottom: 125%;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    z-index: 1;
+    text-align:center;
+    font-size:20px;
+}
+
+.tooltip:hover .tooltiptext {
+    visibility: visible;
+    opacity: 1;
+}
+.footer{
+    background:var(--ink);
+    color:var(--paper);
+    text-align:center;
+    padding:10px;
+    margin-top:20px;
+}
